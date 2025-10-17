@@ -1,0 +1,75 @@
+/* Slide Animations */
+.project-slide-left {
+  animation: slideOutLeft 1s ease-out forwards;
+}
+
+.project-slide-right {
+  animation: slideOutRight 1s ease-out forwards;
+}
+
+@keyframes slideOutLeft {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes slideOutRight {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+/* New content slide in */
+.project-content-enter {
+  animation: slideIn 1s ease-out 1s both;
+}
+
+@keyframes slideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Smooth transitions */
+.transition-smooth {
+  transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Keep existing scrollbar styles */
+.project-details-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e0 #f7fafc;
+}
+
+.project-details-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.project-details-scroll::-webkit-scrollbar-track {
+  background: #f7fafc;
+  border-radius: 2px;
+}
+
+.project-details-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 2px;
+}
+
+.project-details-scroll::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
+}
