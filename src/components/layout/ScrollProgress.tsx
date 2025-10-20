@@ -6,21 +6,40 @@ export default function ScrollProgress() {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const updateProgress = () => {
-      const scrollTop = window.pageYOffset;
+    const updateProgress = (force = false) => {
+      const scrollTop =
+        Math.max(
+          0,
+          window.scrollY ?? window.pageYOffset ?? document.documentElement.scrollTop ?? 0
+        );
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
 
-      // 🎯 THÊM VALIDATION: Đảm bảo không vượt quá 100%
-      const scrollProgress = Math.min(100, (scrollTop / docHeight) * 100);
+      // Nếu nội dung ngắn hơn viewport -> coi như đã ở cuối
+      if (docHeight <= 0) {
+        setProgress(100);
+        return;
+      }
 
-      // 🎯 THÊM SMOOTHING: Tránh jumpy progress
+      let scrollProgress = (scrollTop / docHeight) * 100;
+      scrollProgress = Math.max(0, Math.min(100, scrollProgress));
+
+      // Force set khi gọi lần đầu (sau load/hydrate) để tránh smoothing giữ trạng thái cũ
+      if (force) {
+        setProgress(Number(scrollProgress.toFixed(2)));
+        return;
+      }
+
       setProgress(prev => {
+        // Snap ngay lập tức khi ở đầu hoặc cuối để đảm bảo 0/100 chính xác
+        if (scrollProgress === 0 || scrollProgress === 100) return scrollProgress;
+
         const diff = scrollProgress - prev;
-        // Smooth transition nếu thay đổi lớn
-        if (Math.abs(diff) > 5) {
-          return prev + (diff * 0.3);
-        }
-        return scrollProgress;
+        // Nếu rất gần thì gán thẳng để tránh drift
+        if (Math.abs(diff) < 0.5) return Number(scrollProgress.toFixed(2));
+
+        const ratio = Math.abs(diff) > 10 ? 0.35 : 0.6;
+        const next = prev + diff * ratio;
+        return Number(Math.max(0, Math.min(100, next)).toFixed(2));
       });
     };
 
@@ -37,11 +56,16 @@ export default function ScrollProgress() {
     };
 
     window.addEventListener('scroll', throttledUpdate, { passive: true });
+    window.addEventListener('resize', throttledUpdate, { passive: true });
 
-    // 🎯 UPDATE KHI LOAD: Đảm bảo progress chính xác khi refresh
-    updateProgress();
+    // Update ngay lập tức khi load/hydrate (force) và lần nữa trong next RAF để đảm bảo layout ổn
+    updateProgress(true);
+    requestAnimationFrame(() => updateProgress(true));
 
-    return () => window.removeEventListener('scroll', throttledUpdate);
+    return () => {
+      window.removeEventListener('scroll', throttledUpdate);
+      window.removeEventListener('resize', throttledUpdate);
+    };
   }, []);
 
   return (
