@@ -32,7 +32,6 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <ScrollProgress />
-        <div className="fixed inset-0 bg-black/5 pointer-events-none" />
         <div className="min-h-screen flex flex-col relative z-10">
           <Header />
           <main className="flex-1">

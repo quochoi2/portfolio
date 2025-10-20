@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { useState } from 'react';
+import VideoModal from '../../common/VideoModal';
 import "./projects.css";
 import { projects } from '../../../data/projects';
 
@@ -10,6 +11,12 @@ interface ProjectsProps {
 }
 
 export default function Projects({ shouldAnimate }: ProjectsProps) {
+  const [isVideoOpen, setIsVideoOpen] = useState(false);
+
+  const openVideo = () => setIsVideoOpen(true);
+  const closeVideo = () => setIsVideoOpen(false);
+
+  // ...VideoModal moved to src/components/common/VideoModal.tsx
   const [currentProjectIndex, setCurrentProjectIndex] = useState(0);
   const [slideDirection, setSlideDirection] = useState<'left' | 'right' | null>(null);
   const [isAnimating, setIsAnimating] = useState(false);
@@ -244,17 +251,15 @@ export default function Projects({ shouldAnimate }: ProjectsProps) {
                   transition={{ duration: 0.5, delay: 0.6 }}
                   key={`buttons-${currentProjectIndex}`}
                 >
-                  <motion.a
-                    href={currentProject.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 bg-blue-500 text-white px-4 py-2 md:px-6 md:py-3 rounded-lg hover:bg-blue-600 transition-colors duration-300 text-center font-semibold flex items-center justify-center gap-2 text-sm md:text-base"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <span className="text-base md:text-lg">🌐</span>
-                    Live Demo
-                  </motion.a>
+                  <motion.button
+                      onClick={openVideo}
+                      className="flex-1 bg-blue-500 text-white px-4 py-2 md:px-6 md:py-3 rounded-lg hover:bg-blue-600 transition-colors duration-300 text-center font-semibold flex items-center justify-center gap-2 text-sm md:text-base"
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                    >
+                      <span className="text-base md:text-lg">🌐</span>
+                      Live Demo
+                    </motion.button>
                   <motion.a
                     href={currentProject.githubUrl}
                     target="_blank"
@@ -266,7 +271,10 @@ export default function Projects({ shouldAnimate }: ProjectsProps) {
                     <span className="text-base md:text-lg">💻</span>
                     Source Code
                   </motion.a>
-                </motion.div>
+    </motion.div>
+
+  {/* Video Modal */}
+  <VideoModal src="/videos/paslive-viet.mp4" open={isVideoOpen} onClose={closeVideo} />
               </div>
             </div>
           </motion.div>

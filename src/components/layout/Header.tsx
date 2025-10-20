@@ -269,7 +269,7 @@ export default function Header() {
                       type: "tween",
                       stiffness: 600,    // 🎯 Mềm mại hơn
                       damping: 50,       // 🎯 Ít ma sát hơn
-                      duration: 0.6      // 🎯 Thời gian vừa phải
+                      duration: 0.5      // 🎯 Thời gian vừa phải
                     }}
                   />
                 )}
